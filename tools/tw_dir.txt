@@ -1,0 +1,8 @@
+ Volume in drive C has no label.
+ Volume Serial Number is 2CEA-3BAB
+
+ Directory of C:\xampp\htdocs\easypack\wp-content\themes\easy-pack-theme\tools
+
+12/18/2025  03:29 PM         1,243,155 tailwindcss.exe
+               1 File(s)      1,243,155 bytes
+               0 Dir(s)  22,892,064,768 bytes free

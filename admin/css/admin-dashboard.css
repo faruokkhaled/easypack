@@ -1,0 +1,920 @@
+/**
+ * ============================================
+ * Professional WordPress Admin Dashboard UI
+ * ============================================
+ * 
+ * Enterprise-grade visual redesign for WordPress admin
+ * Scoped, update-safe, CSS-only layer
+ * 
+ * Design Philosophy:
+ * - Clean, minimal, premium
+ * - Inspired by Linear, Vercel, Stripe
+ * - Subtle, professional, calm
+ * 
+ * Safety:
+ * - No WordPress core modifications
+ * - No PHP logic changes
+ * - Scoped selectors only
+ * - Update-safe approach
+ */
+
+/* ============================================
+   CSS Variables - Design Tokens
+   ============================================ */
+
+:root {
+    --ep-admin-primary: #EC4899;
+    --ep-admin-primary-dark: #db2777;
+    --ep-admin-primary-light: #f9a8d4;
+    
+    --ep-admin-secondary: #8B5CF6;
+    --ep-admin-secondary-dark: #7c3aed;
+    
+    --ep-admin-success: #10b981;
+    --ep-admin-warning: #f59e0b;
+    --ep-admin-error: #ef4444;
+    --ep-admin-info: #3b82f6;
+    
+    --ep-admin-bg: #f8fafc;
+    --ep-admin-surface: #ffffff;
+    --ep-admin-border: #e2e8f0;
+    --ep-admin-border-light: #f1f5f9;
+    
+    --ep-admin-text-primary: #1a202c;
+    --ep-admin-text-secondary: #4a5568;
+    --ep-admin-text-tertiary: #718096;
+    
+    --ep-admin-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --ep-admin-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --ep-admin-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --ep-admin-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    --ep-admin-radius-sm: 6px;
+    --ep-admin-radius-md: 8px;
+    --ep-admin-radius-lg: 12px;
+    --ep-admin-radius-xl: 16px;
+    
+    --ep-admin-spacing-xs: 4px;
+    --ep-admin-spacing-sm: 8px;
+    --ep-admin-spacing-md: 16px;
+    --ep-admin-spacing-lg: 24px;
+    --ep-admin-spacing-xl: 32px;
+    
+    --ep-admin-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   Global Admin Container
+   ============================================ */
+
+#wpcontent,
+#wpbody-content {
+    background: var(--ep-admin-bg);
+}
+
+.wrap {
+    padding: var(--ep-admin-spacing-xl) var(--ep-admin-spacing-lg);
+    background: transparent;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   Typography System
+   ============================================ */
+
+.wrap h1,
+.wrap h1.wp-heading-inline {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ep-admin-text-primary);
+    margin: 0 0 var(--ep-admin-spacing-xl) 0;
+    padding: 0 0 var(--ep-admin-spacing-md) 0;
+    border-bottom: 3px solid var(--ep-admin-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--ep-admin-spacing-md);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.wrap h1 .dashicons {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: var(--ep-admin-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wrap h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ep-admin-text-primary);
+    margin: var(--ep-admin-spacing-xl) 0 var(--ep-admin-spacing-lg) 0;
+    line-height: 1.3;
+}
+
+.wrap h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ep-admin-text-primary);
+    margin: var(--ep-admin-spacing-lg) 0 var(--ep-admin-spacing-md) 0;
+}
+
+/* ============================================
+   Buttons - Modern Design System
+   ============================================ */
+
+.page-title-action,
+.button,
+.button-primary,
+.button-secondary,
+.button-link {
+    border-radius: var(--ep-admin-radius-md) !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    transition: var(--ep-admin-transition) !important;
+    box-shadow: var(--ep-admin-shadow-sm) !important;
+    border: none !important;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ep-admin-spacing-sm);
+    text-decoration: none !important;
+}
+
+.page-title-action .dashicons,
+.button .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 1;
+}
+
+.page-title-action:hover,
+.button:hover,
+.button-primary:hover,
+.button-secondary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--ep-admin-shadow-md) !important;
+}
+
+.page-title-action:active,
+.button:active,
+.button-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--ep-admin-shadow-sm) !important;
+}
+
+.button-primary,
+.page-title-action {
+    background: linear-gradient(135deg, var(--ep-admin-primary) 0%, var(--ep-admin-secondary) 100%) !important;
+    color: #ffffff !important;
+}
+
+.button-primary:hover,
+.page-title-action:hover {
+    background: linear-gradient(135deg, var(--ep-admin-primary-dark) 0%, var(--ep-admin-secondary-dark) 100%) !important;
+    color: #ffffff !important;
+}
+
+.button-secondary {
+    background: var(--ep-admin-surface) !important;
+    color: var(--ep-admin-text-secondary) !important;
+    border: 1px solid var(--ep-admin-border) !important;
+}
+
+.button-secondary:hover {
+    background: #f8fafc !important;
+    border-color: var(--ep-admin-primary) !important;
+    color: var(--ep-admin-primary) !important;
+}
+
+.button-link {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--ep-admin-primary) !important;
+    padding: 8px 12px !important;
+}
+
+.button-link:hover {
+    background: rgba(236, 72, 153, 0.1) !important;
+    color: var(--ep-admin-primary-dark) !important;
+}
+
+/* Button States */
+.button:disabled,
+.button-primary:disabled,
+.button-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ============================================
+   Tables - Professional Data Display
+   ============================================ */
+
+.wp-list-table {
+    background: var(--ep-admin-surface);
+    border-radius: var(--ep-admin-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--ep-admin-shadow-md);
+    border: 1px solid var(--ep-admin-border-light);
+    margin-top: var(--ep-admin-spacing-lg);
+}
+
+.wp-list-table thead th {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    border-bottom: 2px solid var(--ep-admin-border) !important;
+    padding: 18px 20px !important;
+    font-weight: 700 !important;
+    color: var(--ep-admin-text-primary) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 11px;
+    text-align: right;
+    vertical-align: middle;
+}
+
+.wp-list-table tbody td {
+    padding: 18px 20px !important;
+    border-bottom: 1px solid var(--ep-admin-border-light) !important;
+    vertical-align: middle;
+    color: var(--ep-admin-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.wp-list-table tbody tr {
+    transition: var(--ep-admin-transition);
+    background: var(--ep-admin-surface);
+}
+
+.wp-list-table tbody tr:hover {
+    background: #f8fafc !important;
+    box-shadow: inset 4px 0 0 var(--ep-admin-primary);
+}
+
+.wp-list-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.wp-list-table .check-column {
+    width: 50px;
+    padding: 18px 12px !important;
+}
+
+.wp-list-table .check-column input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid var(--ep-admin-border);
+    cursor: pointer;
+    transition: var(--ep-admin-transition);
+}
+
+.wp-list-table .check-column input[type="checkbox"]:checked {
+    background: var(--ep-admin-primary);
+    border-color: var(--ep-admin-primary);
+}
+
+/* ============================================
+   Meta Boxes - Card Design
+   ============================================ */
+
+.postbox {
+    border-radius: var(--ep-admin-radius-lg) !important;
+    box-shadow: var(--ep-admin-shadow-md) !important;
+    border: 1px solid var(--ep-admin-border-light) !important;
+    margin-bottom: var(--ep-admin-spacing-lg);
+    background: var(--ep-admin-surface);
+    overflow: hidden;
+}
+
+.postbox-header {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    border-bottom: 2px solid var(--ep-admin-border-light) !important;
+    padding: 20px 24px !important;
+    border-radius: var(--ep-admin-radius-lg) var(--ep-admin-radius-lg) 0 0 !important;
+}
+
+.postbox-header h2,
+.postbox-header h3 {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--ep-admin-text-primary) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: var(--ep-admin-spacing-sm);
+    line-height: 1.4;
+}
+
+.postbox-header .dashicons {
+    color: var(--ep-admin-primary);
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.postbox .inside {
+    padding: var(--ep-admin-spacing-xl) !important;
+    background: var(--ep-admin-surface);
+}
+
+/* ============================================
+   Form Elements - Modern Inputs
+   ============================================ */
+
+.form-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.form-table th {
+    font-weight: 600;
+    color: var(--ep-admin-text-primary);
+    padding: 16px 12px 16px 24px;
+    width: 200px;
+    vertical-align: top;
+    font-size: 14px;
+}
+
+.form-table td {
+    padding: 16px 12px;
+    vertical-align: top;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+    border: 2px solid var(--ep-admin-border) !important;
+    border-radius: var(--ep-admin-radius-md) !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    transition: var(--ep-admin-transition) !important;
+    background: var(--ep-admin-surface);
+    color: var(--ep-admin-text-primary);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--ep-admin-primary) !important;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1) !important;
+    outline: none !important;
+}
+
+input[type="text"]:disabled,
+input[type="email"]:disabled,
+select:disabled,
+textarea:disabled {
+    background: #f8fafc;
+    color: var(--ep-admin-text-tertiary);
+    cursor: not-allowed;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+}
+
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    padding-left: 36px !important;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* ============================================
+   Notices - Clean Alert System
+   ============================================ */
+
+.notice {
+    border-radius: var(--ep-admin-radius-md) !important;
+    border-right-width: 4px !important;
+    border-right-style: solid !important;
+    padding: 16px 20px !important;
+    margin: var(--ep-admin-spacing-lg) 0 !important;
+    box-shadow: var(--ep-admin-shadow-sm);
+    background: var(--ep-admin-surface);
+    border-left: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+.notice p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.notice-success {
+    border-right-color: var(--ep-admin-success) !important;
+    background: #f0fdf4 !important;
+    color: #065f46;
+}
+
+.notice-error {
+    border-right-color: var(--ep-admin-error) !important;
+    background: #fef2f2 !important;
+    color: #991b1b;
+}
+
+.notice-warning {
+    border-right-color: var(--ep-admin-warning) !important;
+    background: #fffbeb !important;
+    color: #92400e;
+}
+
+.notice-info {
+    border-right-color: var(--ep-admin-info) !important;
+    background: #eff6ff !important;
+    color: #1e40af;
+}
+
+.notice .notice-dismiss {
+    padding: 8px;
+    border-radius: var(--ep-admin-radius-sm);
+    transition: var(--ep-admin-transition);
+}
+
+.notice .notice-dismiss:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================
+   Tabs - Modern Navigation
+   ============================================ */
+
+.nav-tab-wrapper {
+    border-bottom: 2px solid var(--ep-admin-border);
+    margin-bottom: var(--ep-admin-spacing-xl);
+    padding-bottom: 0;
+    background: transparent;
+}
+
+.nav-tab {
+    border-radius: var(--ep-admin-radius-md) var(--ep-admin-radius-md) 0 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--ep-admin-text-secondary) !important;
+    padding: 12px 24px !important;
+    margin-left: 4px;
+    margin-bottom: 0;
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--ep-admin-transition);
+    position: relative;
+    bottom: -2px;
+}
+
+.nav-tab:hover {
+    background: #f8fafc !important;
+    color: var(--ep-admin-text-primary) !important;
+}
+
+.nav-tab-active {
+    background: var(--ep-admin-surface) !important;
+    color: var(--ep-admin-primary) !important;
+    border-bottom: 3px solid var(--ep-admin-primary) !important;
+    margin-bottom: -3px;
+    box-shadow: var(--ep-admin-shadow-sm);
+}
+
+/* ============================================
+   Search & Filters
+   ============================================ */
+
+.search-box {
+    margin-bottom: var(--ep-admin-spacing-lg);
+}
+
+.search-box input[type="search"] {
+    border-radius: var(--ep-admin-radius-md);
+    padding: 10px 16px;
+    border: 2px solid var(--ep-admin-border);
+    font-size: 14px;
+}
+
+.tablenav {
+    margin: var(--ep-admin-spacing-lg) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--ep-admin-spacing-md);
+    flex-wrap: wrap;
+}
+
+.tablenav .alignleft,
+.tablenav .alignright {
+    display: flex;
+    gap: var(--ep-admin-spacing-sm);
+    align-items: center;
+}
+
+/* ============================================
+   Pagination
+   ============================================ */
+
+.tablenav-pages {
+    margin-top: var(--ep-admin-spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--ep-admin-spacing-sm);
+}
+
+.tablenav-pages .button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--ep-admin-radius-sm);
+    font-size: 13px;
+}
+
+.tablenav-pages .current {
+    background: var(--ep-admin-primary) !important;
+    color: white !important;
+    border-color: var(--ep-admin-primary) !important;
+    font-weight: 600;
+}
+
+/* ============================================
+   Links
+   ============================================ */
+
+a {
+    color: var(--ep-admin-primary);
+    text-decoration: none;
+    transition: var(--ep-admin-transition);
+    font-weight: 500;
+}
+
+a:hover {
+    color: var(--ep-admin-primary-dark);
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 2px solid var(--ep-admin-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ============================================
+   HR Separator
+   ============================================ */
+
+.wp-header-end {
+    border: none;
+    border-top: 2px solid var(--ep-admin-border);
+    margin: var(--ep-admin-spacing-xl) 0;
+    background: transparent;
+}
+
+/* ============================================
+   Admin Menu Improvements
+   ============================================ */
+
+#adminmenu {
+    background: #1a202c;
+}
+
+#adminmenu .wp-menu-image:before {
+    color: #94a3b8;
+    transition: var(--ep-admin-transition);
+}
+
+#adminmenu li.menu-top:hover .wp-menu-image:before,
+#adminmenu li.opensub .wp-menu-image:before {
+    color: var(--ep-admin-primary);
+}
+
+#adminmenu li.current .wp-menu-image:before,
+#adminmenu li.wp-has-current-submenu .wp-menu-image:before {
+    color: var(--ep-admin-primary);
+}
+
+#adminmenu .wp-submenu {
+    background: #2d3748;
+    border-left: 3px solid transparent;
+}
+
+#adminmenu .wp-submenu li:hover {
+    background: #374151;
+}
+
+#adminmenu .wp-submenu a {
+    color: #cbd5e0;
+    padding: 10px 20px;
+    transition: var(--ep-admin-transition);
+}
+
+#adminmenu .wp-submenu a:hover {
+    color: white;
+    background: transparent;
+    padding-right: 24px;
+}
+
+#adminmenu .wp-submenu li.current a,
+#adminmenu .wp-submenu a:focus {
+    color: var(--ep-admin-primary);
+    background: rgba(236, 72, 153, 0.1);
+}
+
+#adminmenu li.current a,
+#adminmenu li.wp-has-current-submenu > a {
+    background: rgba(236, 72, 153, 0.15);
+    color: var(--ep-admin-primary);
+    border-right: 3px solid var(--ep-admin-primary);
+}
+
+/* ============================================
+   Admin Bar
+   ============================================ */
+
+#wpadminbar {
+    background: #1a202c;
+    border-bottom: 1px solid #2d3748;
+}
+
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item {
+    color: #cbd5e0;
+}
+
+#wpadminbar .ab-item:hover,
+#wpadminbar a.ab-item:hover {
+    color: white;
+    background: #2d3748;
+}
+
+#wpadminbar .ab-top-menu > li:hover > .ab-item {
+    background: #2d3748;
+    color: white;
+}
+
+/* ============================================
+   Loading States
+   ============================================ */
+
+.spinner {
+    border: 3px solid rgba(236, 72, 153, 0.2);
+    border-top-color: var(--ep-admin-primary);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spinner.is-active {
+    visibility: visible;
+    display: inline-block;
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 5px;
+    transition: var(--ep-admin-transition);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ============================================
+   Animations - Subtle Only
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.postbox,
+.wp-list-table,
+.card {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ============================================
+   Cards & Panels
+   ============================================ */
+
+.card,
+.panel {
+    background: var(--ep-admin-surface);
+    border-radius: var(--ep-admin-radius-lg);
+    padding: var(--ep-admin-spacing-xl);
+    box-shadow: var(--ep-admin-shadow-md);
+    border: 1px solid var(--ep-admin-border-light);
+    margin-bottom: var(--ep-admin-spacing-lg);
+}
+
+/* ============================================
+   Status Badges
+   ============================================ */
+
+.status-badge,
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .wrap {
+        padding: var(--ep-admin-spacing-lg) var(--ep-admin-spacing-md);
+    }
+}
+
+@media (max-width: 782px) {
+    .wrap {
+        padding: var(--ep-admin-spacing-md) var(--ep-admin-spacing-sm);
+    }
+    
+    .wrap h1 {
+        font-size: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--ep-admin-spacing-sm);
+    }
+    
+    .wp-list-table {
+        font-size: 13px;
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .wp-list-table th,
+    .wp-list-table td {
+        padding: 12px 10px !important;
+        white-space: nowrap;
+    }
+    
+    .form-table th,
+    .form-table td {
+        display: block;
+        width: 100%;
+        padding: var(--ep-admin-spacing-sm) 0;
+    }
+    
+    .form-table th {
+        padding-bottom: var(--ep-admin-spacing-xs);
+        font-weight: 700;
+    }
+    
+    .nav-tab-wrapper {
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .tablenav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .tablenav .alignleft,
+    .tablenav .alignright {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .wrap {
+        background: white;
+        padding: 0;
+    }
+    
+    .wp-list-table {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+}
+
+/* ============================================
+   Accessibility
+   ============================================ */
+
+.screen-reader-text {
+    clip: rect(1px, 1px, 1px, 1px);
+    position: absolute !important;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+}
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--ep-admin-primary);
+    outline-offset: 2px;
+    border-radius: var(--ep-admin-radius-sm);
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.ep-text-primary {
+    color: var(--ep-admin-text-primary);
+}
+
+.ep-text-secondary {
+    color: var(--ep-admin-text-secondary);
+}
+
+.ep-text-tertiary {
+    color: var(--ep-admin-text-tertiary);
+}
+
+.ep-bg-surface {
+    background: var(--ep-admin-surface);
+}
+
+.ep-border {
+    border: 1px solid var(--ep-admin-border);
+}
+
+.ep-shadow-sm {
+    box-shadow: var(--ep-admin-shadow-sm);
+}
+
+.ep-shadow-md {
+    box-shadow: var(--ep-admin-shadow-md);
+}
+
+.ep-rounded {
+    border-radius: var(--ep-admin-radius-md);
+}
+
+.ep-rounded-lg {
+    border-radius: var(--ep-admin-radius-lg);
+}

@@ -1,0 +1,365 @@
+/**
+ * Custom Header Code Manager Styles
+ * تصميم صفحة إدارة الأكواد المخصصة
+ */
+
+.ep-custom-header-code-page {
+    max-width: 1200px;
+}
+
+.ep-header-code-info {
+    margin-bottom: 30px;
+}
+
+.ep-info-card {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+
+.ep-info-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e40af;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ep-info-card ul {
+    margin: 0;
+    padding-right: 20px;
+    list-style: none;
+}
+
+.ep-info-card ul li {
+    margin-bottom: 8px;
+    color: #1e40af;
+    font-size: 14px;
+    line-height: 1.6;
+    position: relative;
+}
+
+.ep-info-card ul li:before {
+    content: "✓";
+    position: absolute;
+    right: -20px;
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+.ep-info-card code {
+    background: rgba(59, 130, 246, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #1e40af;
+}
+
+/* Form Styles */
+.ep-code-form {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 30px;
+}
+
+.ep-form-section {
+    margin-bottom: 24px;
+}
+
+.ep-form-section label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a202c;
+}
+
+.ep-label-hint {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: #718096;
+    margin-top: 4px;
+}
+
+.ep-code-textarea {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    background: #f8fafc;
+    color: #1a202c;
+    resize: vertical;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.ep-code-textarea:focus {
+    outline: none;
+    border-color: #EC4899;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+    background: white;
+}
+
+.ep-field-description {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #718096;
+    line-height: 1.6;
+}
+
+.ep-field-description strong {
+    color: #4a5568;
+}
+
+/* Form Actions */
+.ep-form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 2px solid #f1f5f9;
+}
+
+.ep-save-btn,
+.ep-preview-btn,
+.ep-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.ep-save-btn .dashicons,
+.ep-preview-btn .dashicons,
+.ep-clear-btn .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.ep-save-btn:hover,
+.ep-preview-btn:hover,
+.ep-clear-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ep-clear-btn {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.ep-clear-btn:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+/* Code Examples */
+.ep-code-examples {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.ep-code-examples h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 24px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.ep-example-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.ep-example-card:last-child {
+    margin-bottom: 0;
+}
+
+.ep-example-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 12px 0;
+}
+
+.ep-example-card pre {
+    background: #1a202c;
+    color: #e2e8f0;
+    padding: 16px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 0 0 12px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ep-example-card pre code {
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+}
+
+.ep-copy-example-btn {
+    background: #f1f5f9;
+    color: #4a5568;
+    border-color: #e2e8f0;
+    font-size: 13px;
+    padding: 8px 16px;
+}
+
+.ep-copy-example-btn:hover {
+    background: #e2e8f0;
+    color: #1a202c;
+}
+
+/* Success Message */
+.ep-success-message {
+    background: #f0fdf4;
+    border: 2px solid #10b981;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    color: #065f46;
+    display: none;
+}
+
+.ep-success-message.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Preview Modal */
+.ep-preview-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 100000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.ep-preview-modal.show {
+    display: flex;
+}
+
+.ep-preview-content {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.ep-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.ep-preview-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a202c;
+}
+
+.ep-preview-close {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #4a5568;
+    font-size: 18px;
+    transition: all 0.2s ease;
+}
+
+.ep-preview-close:hover {
+    background: #e2e8f0;
+    color: #1a202c;
+}
+
+.ep-preview-code {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1a202c;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .ep-code-form,
+    .ep-code-examples {
+        padding: 20px;
+    }
+    
+    .ep-form-actions {
+        flex-direction: column;
+    }
+    
+    .ep-form-actions .button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .ep-preview-content {
+        padding: 20px;
+        max-height: 90vh;
+    }
+}
